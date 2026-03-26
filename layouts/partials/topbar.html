@@ -1,0 +1,45 @@
+<nav class="hnav" aria-label="Primary">
+  {{ range site.Menus.main }}
+  <a class="hnav__link" href="{{ .URL | relURL }}"
+     {{ if eq $.RelPermalink (.URL | relURL) }}aria-current="page"{{ end }}>
+     {{ .Name | upper }}
+  </a>
+  {{ end }}
+</nav>
+
+<style>
+  .hnav{
+    position:fixed;
+    top:14px;
+    right:18px;
+    z-index:10;
+    display:flex;
+    gap:22px;
+    opacity:.85;
+  }
+
+  .hnav__link{
+    font-size:12px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-decoration:none;
+    opacity:.65;
+    transition:opacity .15s ease,color .15s ease;
+  }
+
+  .hnav__link:hover{
+    opacity:1;
+    color:var(--text);
+    text-decoration:none;
+  }
+
+  .hnav__link[aria-current="page"]{
+    opacity:1;
+    color:var(--text);
+  }
+
+  .hnav:hover{
+    opacity:1;
+  }
+</style>

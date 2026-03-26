@@ -1,0 +1,30 @@
+baseURL = "https://gaalp.example.com/"
+languageCode = "en-us"
+title = "gaalp"
+enableRobotsTXT = true
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.7
+
+[params]
+  # Required: paste your Grafana public dashboard URL here.
+  # Generate one from: Grafana → Dashboard → Share → Public dashboard
+  grafana_public_url = "https://play.grafana.org/d/000000012/grafana-play-home?orgId=1&kiosk"
+
+  # Analytics: paste your tracking snippet here (any provider).
+  # Example (Umami):
+  #   analytics_snippet = '<script defer src="https://your-umami.example.com/script.js" data-website-id="your-id"></script>'
+  # Leave unset or empty to disable.
+
+# Navigation links shown in the top-right corner.
+# Add, remove, or reorder entries here. URL is relative to baseURL.
+[[menus.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "About"
+  url = "/about/"
+  weight = 2
