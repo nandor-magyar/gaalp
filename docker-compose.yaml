@@ -1,0 +1,46 @@
+services:
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+
+    ports: []
+
+    networks:
+      - grafana-internal
+      - postgres
+
+    volumes:
+      - ./data:/var/lib/grafana
+
+    environment:
+      # UI identity (admin UI you’ll serve at grafana.rocketfuel.pw via your proxy rules)
+      GF_SERVER_DOMAIN: ${GRAFANA_URL}
+      GF_SERVER_ROOT_URL: https://{GRAFANA_URL}/
+      # Keep false if you also access Grafana behind rocketfuel.pw paths
+      GF_SERVER_ENFORCE_DOMAIN: "false"
+
+      # Postgres backend
+      GF_DATABASE_TYPE: postgres
+      GF_DATABASE_HOST: postgres:5432
+      GF_DATABASE_NAME: grafana
+      GF_DATABASE_USER: grafana
+      GF_DATABASE_PASSWORD: ${GRAFANA_DB_PASSWORD}
+      GF_DATABASE_SSL_MODE: disable
+
+      # Security defaults (assuming TLS terminates at proxy)
+      GF_SECURITY_COOKIE_SECURE: "true"
+      GF_SECURITY_COOKIE_SAMESITE: lax
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+
+      # Keep UI private
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      # Optional flexible plugin flexible processing
+      GF_INSTALL_PLUGINS: "yesoreyeram-infinity-datasource"
+    healthcheck:
+      test:
+        ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health | grep -q ok"]
+      interval: 15s
+      timeout: 3s
+      retries: 20

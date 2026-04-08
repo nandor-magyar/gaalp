@@ -127,21 +127,7 @@ Click **"Use this template"** on GitHub to create your own copy without forking.
 
 ---
 
-## Migration notes
-
-**What was reused from the original project:**
-- All layout files, CSS variables, and dark theme
-- Topbar styling and structure
-- Iframe implementation
-
-**What was simplified for adoption:**
-- Nav items moved from hardcoded HTML to `hugo.toml` menus
-- About page content moved from a layout file to `content/about.md`
-- Analytics replaced with a generic empty partial (`layouts/partials/analytics.html`)
-- Docker/nginx deployment removed (static hosting is simpler)
-- Brand-specific content and JSON-LD removed
-
-**Files you'll touch most often:**
+**Files you'll likely touch:**
 | File | Purpose |
 |------|---------|
 | `hugo.toml` | Site title, Grafana URL, nav items |
