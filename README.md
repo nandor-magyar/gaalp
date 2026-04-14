@@ -11,8 +11,8 @@
 
 ```bash
 # 1. Clone (or use "Use this template" on GitHub)
-git clone https://github.com/your-org/gaalp my-site
-cd my-site
+git clone https://github.com/your-org/gaalp gaalp-site
+cd gaalp-site
 
 # 2. Set your Grafana URL in hugo.toml (see below)
 
@@ -101,7 +101,7 @@ The `content/about.md` is a working example with a grid panel layout you can cop
 
 ### Netlify
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/your-org/gaalp)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/rocketfuel-pw/gaalp)
 
 `netlify.toml` is already configured. Connect your repo and Netlify builds automatically on push.
 
